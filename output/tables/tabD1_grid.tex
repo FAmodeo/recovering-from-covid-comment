@@ -1,9 +1,9 @@
 % Built by code/exhibits.py from output/ledger_reproduced.json; every edit goes through the driver.
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.3cm}*{4}{>{\centering\arraybackslash}p{1.62cm}}@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{Published dating} & \multicolumn{2}{c}{Correctly dated} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
- & Three factors & Two factors & Three factors & Two factors \\
+ & \shortstack{Three\\factors} & \shortstack{Two\\factors} & \shortstack{Three\\factors} & \shortstack{Two\\factors} \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{A. Effect on consumption in December 2022 (\%)}} \\
 Their sample (factors from 1970) & 5.33 & $-$1.57 & 1.87 & 2.58 \\
@@ -27,7 +27,7 @@ From 1984, estimation only & 0.4 & 2.4 & 16.1 & 1.4 \\
 \multicolumn{5}{@{}l}{\textit{D. The 19 misdated series out of factor estimation (both datings)}} \\
  & \multicolumn{2}{c}{Three factors} & \multicolumn{2}{c}{Two factors} \\
 Effect on consumption (\%) & \multicolumn{2}{c}{3.71} & \multicolumn{2}{c}{5.68} \\
-Counterfactual decline of unemployment, log points a year & \multicolumn{2}{c}{0.04} & \multicolumn{2}{c}{0.31} \\
+Counterfactual decline of unemployment & \multicolumn{2}{c}{0.04} & \multicolumn{2}{c}{0.31} \\
 \addlinespace[3pt]
 \multicolumn{5}{@{}l}{\textit{E. Single computation}} \\
  & \multicolumn{2}{c}{Published dating} & \multicolumn{2}{c}{Correctly dated} \\
@@ -35,4 +35,4 @@ Effect on consumption, four factors & \multicolumn{2}{c}{4.60} & \multicolumn{2}
 Loading of total consumption, full convergence & $-$3.7 & -- & 2.3 & 1.1 \\
 Loading of goods consumption, full convergence & 7.6 & -- & 15.1 & 13.4 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}

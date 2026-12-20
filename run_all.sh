@@ -25,6 +25,7 @@ step "6. April 2020 and the loadings" april2020.py
 step "7. counts, settings and derived numbers" facts.py
 step "8. every ledger entry recomputed" ledger.py
 step "9. tables and figures of the comment" exhibits.py
-echo "$(date '+%H:%M:%S')  10. check against the reference"
+step "10. the 32 industrial production series, correctly dated" series.py
+echo "$(date '+%H:%M:%S')  11. check against the reference"
 "$PY" -I code/verify.py
 echo "total $(( $(date +%s) - T0 )) s"

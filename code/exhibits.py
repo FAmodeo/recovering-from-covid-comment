@@ -101,6 +101,11 @@ def mc(n, s, align="c"):
     return rf"\multicolumn{{{n}}}{{{align}}}{{{s}}}"
 
 
+def R(s):
+    """Plain in the package (the paper's own copy of this script marks revised entries for review)."""
+    return s
+
+
 def write_tab(name, lines):
     (TAB / name).write_text(HEAD + "\n".join(lines) + "\n")
 
@@ -109,37 +114,41 @@ DASH = "--"
 
 
 # =============================================================== Table I: the main results, published and corrected
-STACK3, STACK2 = r"\shortstack{Three\\factors}", r"\shortstack{Two\\factors}"   # Table II heads; the parentheses stay on the entries
+STACK3, STACK2 = r"\shortstack{Three\\factors}", r"\shortstack{Two\\factors}"   # heads of the two corrected columns, Tables I and II
 
 
 def table_I():
     """Nine results of their paper in the order of the text: what changes (A), then what holds (B). Columns: the page, the
-    published value, and the corrected value with three factors and, in parentheses, two; a single entry does not depend on
-    the number of factors. Table C.III of the appendix carries these rows with the rebuild under the published dating, and
-    the rows the earlier Table I also had (the third factor's R2, the Figure 15C slope, the unemployment decline)."""
+    published value, and the corrected values with three and with two factors in separate columns; an entry centred across
+    both does not depend on the number of factors. A thin rule and a little space set the two panels apart. Table C.III of
+    the appendix carries these rows with the rebuild under the published dating, and the rows the earlier Table I also had
+    (the third factor's R2, the Figure 15C slope, the unemployment decline)."""
     ex = "Table I"
     n = lambda i, nd, **k: N(i, nd, ex, MAIN, **k)
     pp = lambda i: rf"p.~{page(i)}"
-    both = lambda base, nd: n(f"{base}.corrected_3F", nd) + " (" + n(f"{base}.corrected_2F", nd) + ")"
+    both = lambda base, nd: [n(f"{base}.corrected_3F", nd), n(f"{base}.corrected_2F", nd)]
     src = dict(nf="nf.published_trace_r2_k1", cf="cfx.published_pce_5p3", gd="t2A.Qpcegoods.published", sw="sw.published_13p5",
                mf="t3.IPMANSICS.2019Q4.published", md="f3.published_covid_q50", mo="cfx.published_months_2", an="and.published_rej5")
     assert [page(i) for i in src.values()] == [318, 338, 322, 323, 333, 307, 337, 330]
-    C = r"@{\extracolsep{\fill}}lccc@{}"
-    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule", row("", "Source", "Published", "Correctly dated"), r"\midrule",
-         panel_head("A. Results that change", 4, first=True)]
-    L.append(row("Factors chosen by the Bai--Ng criterion", pp(src["nf"]), "2 or 3", n("nf.argmin.corrected", 0)))
-    L.append(row(r"Stimulus effect on consumption, Dec.\ 2022 (\%)", pp(src["cf"]), n(src["cf"], 1), both("cfx.pce_gap_2022m12", 1)))
-    L.append(row("Loading of goods consumption on the COVID factor", pp(src["gd"]), n(src["gd"], 1), both("t2A.Qpcegoods", 1)))
-    L.append(row("Services weight in the goods--services spread", pp(src["sw"]), n(src["sw"], 1), both("sw.weight_growth", 1)))
+    C = r"@{\extracolsep{\fill}}lcccc@{}"
+    head = lambda t: rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{t}}}}} \\" + "\n" + r"\addlinespace[2pt]"
+    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule",
+         row("", "", "", mc(2, "Correctly dated")), r"\cmidrule(l){4-5}",
+         row("", "Source", "Published", STACK3, STACK2), r"\midrule",
+         head("A. Results that change")]
+    L.append(row("Factors chosen by the Bai--Ng criterion", pp(src["nf"]), "2 or 3", mc(2, n("nf.argmin.corrected", 0))))
+    L.append(row(r"Stimulus effect on consumption, Dec.\ 2022 (\%)", pp(src["cf"]), n(src["cf"], 1), *both("cfx.pce_gap_2022m12", 1)))
+    L.append(row("Loading of goods consumption on the COVID factor", pp(src["gd"]), n(src["gd"], 1), *both("t2A.Qpcegoods", 1)))
+    L.append(row("Services weight in the goods--services spread", pp(src["sw"]), n(src["sw"], 1), *both("sw.weight_growth", 1)))
     mf = lambda c: n(f"t3.IPMANSICS.2019Q4.{c}", 2) + "; " + n(f"t3.IPMANSICS.2024Q3.{c}", 2)
-    L.append(row(r"Manufacturing growth, 2019:Q4; 2024:Q3 (\% a year)", pp(src["mf"]), mf("published"), mf("corrected")))
-    L.append(panel_head("B. Conclusions that hold", 4))
+    L.append(row(r"Manufacturing growth, 2019:Q4; 2024:Q3 (\% a year)", pp(src["mf"]), mf("published"), mc(2, mf("corrected"))))
+    L += [r"\addlinespace[2pt]", r"\cmidrule{1-5}", r"\addlinespace[2pt]", head("B. Conclusions that hold")]
     L.append(row("COVID factor, correlation across the two datings", DASH, DASH,
-                 n("cfac.corr_C_monthly.3F", 4) + " (" + n("cfac.corr_C_monthly.2F_vs_asread2F", 4) + ")"))
-    L.append(row(r"Median of the 128 series at the COVID low (SD)", pp(src["md"]), n(src["md"], 1), n("f3.apr2020_q50.corrected", 1)))
-    L.append(row(r"Months gained, 5\% unemployment", pp(src["mo"]), n(src["mo"], 0), both("cfx.months_sooner", 0)))
+                 n("cfac.corr_C_monthly.3F", 4), n("cfac.corr_C_monthly.2F_vs_asread2F", 4)))
+    L.append(row(r"Median of the 128 series at the COVID low (SD)", pp(src["md"]), n(src["md"], 1), mc(2, n("f3.apr2020_q50.corrected", 1))))
+    L.append(row(r"Months gained, 5\% unemployment", pp(src["mo"]), n(src["mo"], 0), *both("cfx.months_sooner", 0)))
     L.append(row(r"Stability rejections at 5\%; 10\%", pp(src["an"]), n("and.published_rej5", 0) + "; " + n("and.published_rej10", 0),
-                 n("and.rej5.corrected_3F", 0) + "; " + n("and.rej10.corrected_3F", 0) + " (n.a.)"))
+                 n("and.rej5.corrected_3F", 0) + "; " + n("and.rej10.corrected_3F", 0), "n.a."))
     assert LED["fact.n_monthly_series"]["value"] == 128; USED[ex].append("fact.n_monthly_series")
     L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tab1_claims.tex", L)
@@ -152,13 +161,14 @@ def table_C3():
     C = r"@{}>{\raggedright\arraybackslash}p{5.9cm}*{4}{>{\centering\arraybackslash}p{1.5cm}}@{}"
     L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule",
          row("", "(1)", "(2)", "(3)", "(4)"),
-         row("", "Published", "Rebuild", mc(2, "Correctly dated")), r"\cmidrule(l){4-5}",        # notes: column (2) is the rebuild under the published dating
+         row("", "Published", R("Rebuild"), mc(2, "Correctly dated")), r"\cmidrule(l){4-5}",     # notes: column (2) is the rebuild under the published dating
          row("", "", "", "Three factors", "Two factors"), r"\midrule"]
-    L.append(panel_head(rf"A. COVID factor and the collapse of April 2020 (p.~{page('f3.published_covid_q50')})", 5, first=True))
-    L.append(row("Correlation across datings, monthly", DASH, DASH,
-                 n("cfac.corr_C_monthly.3F", 4), n("cfac.corr_C_monthly.2F_vs_asread2F", 4)))
-    L.append(row("Correlation with published, quarterly", DASH, DASH, n("cfac.corr_C_quarterly.3F", 4), n("cfac.corr_C_quarterly.2F_vs_published", 5)))
-    L.append(row("Median of the 128 series, COVID low", n("f3.published_covid_q50", 1), n("f3.apr2020_q50.as_read", 1), mc(2, n("f3.apr2020_q50.corrected", 1))))
+    L.append(panel_head(R(rf"A. COVID factor and the collapse of April 2020 (p.~{page('f3.published_covid_q50')})"), 5, first=True))
+    L.append(row(R("Correlation across datings, monthly"), DASH, DASH,
+                 n("cfac.corr_C_monthly.3F", 4), R(n("cfac.corr_C_monthly.2F_vs_asread2F", 4))))
+    L.append(row(R("Correlation with published, quarterly"), DASH, DASH, n("cfac.corr_C_quarterly.3F", 4), n("cfac.corr_C_quarterly.2F_vs_published", 5)))
+    L.append(row(R("Median of the 128 series, COVID low"), R(n("f3.published_covid_q50", 1)), R(n("f3.apr2020_q50.as_read", 1)),
+                 mc(2, R(n("f3.apr2020_q50.corrected", 1)))))
     assert LED["fact.n_monthly_series"]["value"] == 128; USED[ex].append("fact.n_monthly_series")
     p = page("nf.published_trace_r2_k1")
     L.append(panel_head(rf"B. Conventional factors (pp.~{p}, {page('and.published_rej5')}--{page('sd.shock1.1985m1-2020m2.published')})", 5))
@@ -193,7 +203,7 @@ def table_C3():
                  n("sw.published_gertler_3p8", 1), n("sw.ratio_sd.as_read", 1, absval=True),
                  n("sw.ratio_sd.corrected_3F", 1, absval=True), n("sw.ratio_sd.corrected_2F", 1, absval=True)))
     L.append(panel_head(rf"E. Industrial production, growth in 2019:Q4; 2024:Q3 (their Table 3, p.~{page('t3.INDPRO.2019Q4.published')})", 5))
-    for k, lab in (("IPMANSICS", "Manufacturing"), ("IPCONGD", "Consumer goods"), ("IPMAT", "Materials"), ("INDPRO", "Total index")):
+    for k, lab in (("IPMANSICS", "Manufacturing"), ("IPCONGD", "Consumer goods"), ("IPMAT", "Materials"), ("INDPRO", R("Total industrial production"))):
         two = lambda c: n(f"t3.{k}.2019Q4.{c}", 2) + "; " + n(f"t3.{k}.2024Q3.{c}", 2)
         L.append(row(lab, two("published"), two("as_read"), mc(2, two("corrected"))))
     L.append(row(rf"Slope, their Figure 15C (p.~{page('t15.fig15C_slope.as_read')})",
@@ -219,11 +229,11 @@ T2B = [("GDP", "GDP"), ("Employment", "Employment"), ("Labor_productivity", "Lab
 
 def table_II():
     """All 27 loadings of their Table 2. Labels on one line; the aggregates set apart by a small space; entries right-aligned
-    inside centred columns so that the decimal points line up; the two-factor column in parentheses."""
+    inside centred columns so that the decimal points line up; three and two factors in separate columns, without parentheses."""
     ex = "Table II"
     n = lambda i: N(i, 1, ex, MAIN)
     box = lambda x, w="2.6em": rf"\makebox[{w}][r]{{{x}}}"
-    par = lambda x: box("(" + x + ")", "3.3em")
+    par = box                                                          # the two-factor column (accepted under #44)
     assert [k for k, _, _ in T2A] == get(CORE, "A5_model_m/values/table2A_rows")
     C = r"@{\extracolsep{\fill}}lccc@{}"
     L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule",
@@ -289,10 +299,11 @@ def new_fig(h_cm, nrow, ncol, left=1.25, right=0.25, top=0.55, bottom=1.35, wsp=
     return fig, axes
 
 
-def legend_below(fig, axes, handles, labels, y_cm=0.12, h_cm=None, ncol=None):
-    """Legend under the axes; ncol below len(handles) sets it in rows (the caller leaves room in the bottom margin)."""
+def legend_below(fig, axes, handles, labels, y_cm=0.12, h_cm=None, ncol=None, centre=None):
+    """Legend under the axes; ncol below len(handles) sets it in rows (the caller leaves room in the bottom margin);
+    centre (figure fraction) overrides the middle of the axes when a one-row legend is wider than they are."""
     x0 = min(a.get_position().x0 for a in axes); x1 = max(a.get_position().x1 for a in axes)
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=((x0 + x1) / 2, y_cm * CM / fig.get_figheight()),
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=((x0 + x1) / 2 if centre is None else centre, y_cm * CM / fig.get_figheight()),
                ncol=ncol or len(handles), frameon=False, handlelength=1.9, handletextpad=0.5, columnspacing=1.1, borderaxespad=0.0,
                labelspacing=0.3)
 
@@ -403,9 +414,9 @@ def figure_I():
         USED[ex].append(f"t15.fig15C_slope.{c}")
     assert len(f15["as_read"]["x_2019Q4"]) == LED["fact.fig15C_n_sectors"]["value"]; USED[ex].append("fact.fig15C_n_sectors")
 
-    fig, ((a, b),) = new_fig(6.2, 1, 2, left=1.2, right=0.3, top=0.55, bottom=1.55, wsp=1.55)   # 1 mm more between axes and legend
+    fig, ((a, b),) = new_fig(6.3, 1, 2, left=1.2, right=0.3, top=0.55, bottom=1.65, wsp=1.55)   # 1 mm more between axes and legend than in round 1
     x = [yr(s) for s in toy["dates"]]
-    BG = dict(color=GREY, lw=2.2, ls="-", alpha=0.45, zorder=1)                                  # total index: background reference
+    BG = dict(color=GREY, lw=2.2, ls="-", alpha=0.45, zorder=1)                                  # total industrial production: background reference
     a.plot(x, toy["indpro"], **BG)
     a.plot(x, toy["as_dated"], zorder=3, **ST["corrected"])
     a.plot(x, toy["as_read"], zorder=3, **ST["as_read"])
@@ -432,7 +443,7 @@ def figure_I():
     b.legend(hb, [PD, "Correctly dated", "45-degree line"], loc="upper left", frameon=True, facecolor="white", edgecolor="none", framealpha=1.0,
              handlelength=2.4, handletextpad=0.5, borderpad=0.3, borderaxespad=0.2, labelspacing=0.3)
     legend_below(fig, [a, b], [Line2D([], [], **ST["as_read"]), Line2D([], [], **ST["corrected"]), Line2D([], [], **BG)],
-                 [PD, "Correctly dated", "Total index"])
+                 [PD, "Correctly dated", "Total industrial production"])
     save(fig, "fig1_ip.pdf")
 
 
@@ -482,11 +493,10 @@ def table_A1():
     USED[ex] = ["fact.n_series_misdated", "fact.n_factor_misdated", "fact.n_markets", "fact.n_industries",
                 "fact.appendix1_ip_eq_asread", "fact.appendix1_differ_corrected"]
     d = lambda t: t[:4] + ":M" + str(int(t[5:]))
-    P = lambda w: rf">{{\centering\arraybackslash}}p{{{w}cm}}"
-    C = r"@{}l>{\raggedright\arraybackslash}p{5.3cm}" + P(1.4) + P(1.4) + P(1.85) + "@{}"
-    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule",
-         row("", "", mc(2, "Start in the data set"), ""), r"\cmidrule(lr){3-4}",
-         row("Mnemonic", "Description", "Published dating", "Correctly dated", "First observation in the workbook"), r"\midrule"]
+    C = r"@{\extracolsep{\fill}}llccc@{}"
+    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule",
+         row("", "", mc(3, R("First observation"))), r"\cmidrule(l){3-5}",
+         row("Mnemonic", "Description", r"\shortstack{Published\\dating}", r"\shortstack{Correctly\\dated}", R("Workbook")), r"\midrule"]
     for j, wb in enumerate(("Markets", "Industries")):
         L.append(panel_head(f"{chr(65 + j)}. {wb} workbook", 5, first=(j == 0)))
         for x in [y for y in s if y["workbook"] == wb]:
@@ -495,7 +505,7 @@ def table_A1():
                 assert mism[x["name"]]["printed"][0] == d(x["first_in_panel_as_read"]) and mism[x["name"]]["stored"][0] == d(x["first_in_panel_corrected"])
             L.append(row(rf"\texttt{{{x['name']}}}" + (r"$^{*}$" if x["factor_series"] else ""), desc,
                          d(x["first_in_panel_as_read"]), d(x["first_in_panel_corrected"]), d(x["sheet_first"])))
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tabA1_series.tex", L)
 
 
@@ -524,13 +534,15 @@ def table_A2():
 
 # =============================================================== B: validation of the rebuild
 def table_B1():
+    """Validation exhibit by exhibit. Exhibit labels and results on one line; the statistic wraps where it must. The average R2
+    of the factor-number script comes from their own routine (factor_estimation_ls, run in MATLAB), on a row of its own."""
     ex = "Table B.I"
     n3 = lambda i, nd, **k: N(i, nd, ex, MAIN, **k)
     n1 = lambda i, nd, **k: N(i, nd, ex, SC, **k)
-    C = r"@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{2.9cm}@{}"
-    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule", row("Exhibit (page)", "Statistic", "Result"), r"\midrule",
+    C = r"@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{6.4cm}l@{}"
+    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule", row("Exhibit (page)", "Statistic", "Result"), r"\midrule",
          panel_head("A. Three checks", 3, first=True),
-         row("Saved factors (posted with the package)", "Largest gap, three conventional factors and the COVID factor", n3("val.factors_vs_saved_file", 0, disp=1)),
+         row(R("Factor file of the package"), "Largest gap, three conventional factors and the COVID factor", n3("val.factors_vs_saved_file", 0, disp=1)),
          row(rf"Figure 3, panel A (p.~{page('val.fig3A_max_gap')})", "Largest gap to the published quantile bands, SD units", n3("val.fig3A_max_gap", 0, disp=1)),
          row(rf"Figure 3, panel B (p.~{page('val.fig3B_max_gap')})", "Same", n3("val.fig3B_max_gap", 0, disp=1)),
          row(rf"Figure 16 (p.~{page('val.fig16_pub_pce_gap')})", "Effect on consumption, December 2022: published figure; rebuild",
@@ -539,19 +551,21 @@ def table_B1():
              n3("val.fig15C_pub_marker_slope", 3) + "; " + n3("t15.fig15C_slope.as_read", 3)),
          row(rf"Table 2 (p.~{page('val.table2_two_step')})", "Entries matched: rounding to one decimal; rounding to two and then one decimal",
              n3("val.table2_single_rounding", 0) + "; " + n3("val.table2_two_step", 0) + " of 27"),
-         row(rf"Table 3, industrial production rows (p.~{page('val.table3_ip_cells')})", "Cells matched at two decimals", n3("val.table3_ip_cells", 0) + " of 16"),
+         row(R(rf"Table 3 (p.~{page('val.table3_ip_cells')})"), R("Industrial production cells matched at two decimals"), n3("val.table3_ip_cells", 0) + " of 16"),
          row(rf"Stability test (p.~{page('and.published_rej5')})", r"Rejections at 5\% and 10\%: published; rebuild",
              n3("and.published_rej5", 0) + ", " + n3("and.published_rej10", 0) + "; " + n3("and.rej5.as_read", 0) + ", " + n3("and.rej10.as_read", 0)),
-         row(rf"Figure 14, shock SDs (p.~{page('val.fig14_sd_match')})", "SDs matched at two decimals", n3("val.fig14_sd_match", 0) + " of 6"),
-         row(rf"Number of factors (p.~{page('nf.published_trace_r2_k1')})", "Average $R^2$, one and three factors: published; rebuild",
-             n3("nf.published_trace_r2_k1", 2) + ", " + n3("nf.published_trace_r2_k3", 2) + "; " + n3("nf.trace_r2_k1.as_read", 3) + ", " + n3("nf.trace_r2_k3.as_read", 3)),
-         row("Data appendix, industrial production rows (their online Appendix 1)", "Printed start dates equal to the dates of the data set", n3("fact.appendix1_ip_eq_asread", 0) + " of 32"),
+         row(R(rf"Figure 14 (p.~{page('val.fig14_sd_match')})"), R("Shock SDs matched at two decimals"), n3("val.fig14_sd_match", 0) + " of 6"),
+         row(rf"Number of factors (p.~{page('nf.published_trace_r2_k1')})", R("Average $R^2$, one and three factors: published"),
+             n3("nf.published_trace_r2_k1", 2) + ", " + n3("nf.published_trace_r2_k3", 2)),
+         row("", R("Same, their own routine"), n3("nf.trace_r2_k1.as_read", 3) + ", " + n3("nf.trace_r2_k3.as_read", 3)),
+         row(R("Their data appendix"), R("Industrial production rows: printed start dates equal to the data set"),
+             n3("fact.appendix1_ip_eq_asread", 0) + " of 32"),
          panel_head("B. One or two computations", 3),
-         row("Data appendix, all rows (their online Appendix 1)", "Rows equal to the data set", n1("val.appendix1", 0) + " of " + n1("fact.appendix1_rows", 0)),
-         row(rf"Table 3, all rows (p.~{page('val.table3_all_cells')})", "Cells matched at two decimals", n1("val.table3_all_cells", 0) + " of 92"),
-         row("Figures 6--11 and 13, Figure 14 responses (pp.~319--331)", r"Every line within 1\% of the axis range", "pass"),
+         row(R("Their data appendix"), "Rows equal to the data set", n1("val.appendix1", 0) + " of " + n1("fact.appendix1_rows", 0)),
+         row(R(rf"Table 3 (p.~{page('val.table3_all_cells')})"), R("All cells matched at two decimals"), n1("val.table3_all_cells", 0) + " of 92"),
+         row(R("Figures 6--11, 13, 14"), r"Every line within 1\% of the axis range (pp.~319--331)", "pass"),
          row("Figure 12 (pp.~327--328)", "Same, once a vertical stretch of the published line art in three rows is undone", "pass")]
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tabB1_validation.tex", L)
 
 
@@ -565,7 +579,7 @@ def table_C1():
     L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule", row("", "1960--1989", "1990--2019", "2019:Q4", "2024:Q3"), r"\midrule"]
     for j, (c, lab) in enumerate((("published", "A. Published (their Table 3, p.~%d)" % page("t3.INDPRO.2019Q4.published")), ("corrected", "B. Correctly dated"))):
         L.append(panel_head(lab, 5, first=(j == 0)))
-        for k, nm in (("IPMANSICS", "Manufacturing"), ("IPCONGD", "Consumer goods"), ("IPMAT", "Materials"), ("INDPRO", "Total index")):
+        for k, nm in (("IPMANSICS", "Manufacturing"), ("IPCONGD", "Consumer goods"), ("IPMAT", "Materials"), ("INDPRO", R("Total industrial production"))):
             L.append(row(nm, *[n(f"t3.{k}.{p}.{c}") for p in cols]))
     L += [r"\bottomrule", r"\end{tabular}"]
     write_tab("tabC1_table3.tex", L)
@@ -575,8 +589,8 @@ def table_C2():
     ex = "Table C.II"
     n = lambda i, nd: N(i, nd, ex, MAIN)
     C = r"@{}lccc@{}"
-    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule", row("", "Published", "Rebuild,", "Correctly dated,"),
-         row("", "", "published dating", "three factors"), r"\midrule",
+    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule", row("", "Published", R("Rebuild"), R("Correctly dated")),   # the heading of Table C.III; notes say what it is
+         row("", "", "", R("Three factors")), r"\midrule",
          row(r"Rejections at 5\%", n("and.published_rej5", 0), n("and.rej5.as_read", 0), n("and.rej5.corrected_3F", 0)),
          row(r"Rejections at 10\%", n("and.published_rej10", 0), n("and.rej10.as_read", 0), n("and.rej10.corrected_3F", 0)),
          r"\addlinespace[3pt]"]
@@ -799,7 +813,7 @@ def figure_C8():
     smp = (("1985m1-2020m2", "1985:M1--2020:M2"), ("2020m3-2024m9", "2020:M3--2024:M9"), ("2021m7-2024m9", "2021:M7--2024:M9"))
     rows_ = (("F1", "shock1", "Employment factor,\nfirst shock"), ("F1", "shock2", "Employment factor,\nsecond shock"),
              ("F2", "shock1", "Consumption factor,\nfirst shock"), ("F2", "shock2", "Consumption factor,\nsecond shock"))
-    fig, axes = new_fig(17.4, 4, 3, left=1.75, right=0.3, top=0.6, bottom=1.85, wsp=0.55, hsp=0.7)   # room for a two-row legend
+    fig, axes = new_fig(17.4, 4, 3, left=1.75, right=0.3, top=0.6, bottom=1.85, wsp=0.55, hsp=0.7)   # one-row legend, well clear of the axis labels
     for r, (f, s, rl) in enumerate(rows_):
         ys = []
         for c, (sk, sl) in enumerate(smp):
@@ -822,7 +836,7 @@ def figure_C8():
             axes[r][c].set_ylim(min(lo - pad, -pad), hi + pad)
             if c > 0:
                 axes[r][c].set_yticklabels([])
-    legend_below(fig, [axes[3][0], axes[3][2]], [h(k) for k in V3], [LAB[k] for k in V3], ncol=2)
+    legend_below(fig, [axes[3][0], axes[3][2]], [h(k) for k in V3], [LAB[k] for k in V3], centre=0.5)
     save(fig, "figC8_fig14.pdf")
 
 
@@ -831,10 +845,10 @@ def table_D1():
     ex = "Table D.I"
     n = lambda i, nd: N(i, nd, ex, APPX)
     n1 = lambda i, nd: N(i, nd, ex, SC)
-    C = r"@{}>{\raggedright\arraybackslash}p{5.3cm}*{4}{>{\centering\arraybackslash}p{1.62cm}}@{}"
-    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule",
+    C = r"@{\extracolsep{\fill}}lcccc@{}"
+    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule",
          row("", mc(2, PD), mc(2, "Correctly dated")), r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
-         row("", "Three factors", "Two factors", "Three factors", "Two factors"), r"\midrule"]
+         row("", STACK3, STACK2, STACK3, STACK2), r"\midrule"]
     g = "b2.pce_gap_2022m12_pct"
     L.append(panel_head(r"A. Effect on consumption in December 2022 (\%)", 5, first=True))
     L.append(row(r"Their sample (factors from 1970)", n("cfx.pce_gap_2022m12.as_read", 2), n("cfx.pce_gap_2022m12.as_read_2F", 2),
@@ -852,7 +866,7 @@ def table_D1():
     L.append(panel_head("D. The 19 misdated series out of factor estimation (both datings)", 5))
     L.append(row("", mc(2, "Three factors"), mc(2, "Two factors")))
     L.append(row(r"Effect on consumption (\%)", mc(2, n("b2.pce_gap.drop19_3F", 2)), mc(2, n("b2.pce_gap.drop19_2F", 2))))
-    L.append(row("Counterfactual decline of unemployment, log points a year", mc(2, n("b2.ur_decline_cf.drop19_3F", 2)), mc(2, n("b2.ur_decline_cf.drop19_2F", 2))))
+    L.append(row(R("Counterfactual decline of unemployment"), mc(2, n("b2.ur_decline_cf.drop19_3F", 2)), mc(2, n("b2.ur_decline_cf.drop19_2F", 2))))
     L.append(panel_head("E. Single computation", 5))
     L.append(row("", mc(2, PD), mc(2, "Correctly dated")))                    # sub-header above the four-factor row, which compares the datings
     L.append(row("Effect on consumption, four factors", mc(2, n1("b2.pce_gap.4F.as_read", 2)), mc(2, n1("b2.pce_gap.4F.corrected", 2))))
@@ -860,7 +874,7 @@ def table_D1():
                  n1("t2.fullconv.gam_pce.corrected_3F", 1), n1("t2.fullconv.gam_pce.corrected_2F", 1)))
     L.append(row("Loading of goods consumption, full convergence", n1("t2.fullconv.gam_goods.as_read", 1), DASH,
                  n1("t2.fullconv.gam_goods.corrected_3F", 1), n1("t2.fullconv.gam_goods.corrected_2F", 1)))
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tabD1_grid.tex", L)
 
 
@@ -868,23 +882,22 @@ def table_D2():
     ex = "Table D.II"
     n = lambda i, nd: N(i, nd, ex, APPX)
     n1 = lambda i, nd: N(i, nd, ex, SC)
-    C = r"@{}>{\raggedright\arraybackslash}p{6.4cm}*{3}{>{\centering\arraybackslash}p{1.95cm}}@{}"
-    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule",
-         row("", PD, mc(2, "Correctly dated")), r"\cmidrule(l){3-4}",
-         row("", "", "Three factors", "Two factors"), r"\midrule",
+    C = r"@{\extracolsep{\fill}}lccc@{}"
+    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule",
+         row("", "", mc(2, "Correctly dated")), r"\cmidrule(l){3-4}",
+         row("", r"\shortstack{Published\\dating}", STACK3, STACK2), r"\midrule",
          panel_head("A. The shocks removed and their propagation", 4, first=True)]
     for m, lab in (("2021m1", "January"), ("2021m2", "February"), ("2021m3", "March")):
         L.append(row(f"Consumption-factor shock, {lab} 2021", *[n(f"b1.u2_{m}.{c}", 2) for c in V3]))
     for hz in ("12", "24"):
-        L.append(row(f"Response of consumption through the conventional factors, {hz} months", *[n(f"b1.cumresp_F_{hz}m.{c}", 2) for c in V3]))
+        L.append(row(R(f"Response of consumption over {hz} months"), *[n(f"b1.cumresp_F_{hz}m.{c}", 2) for c in V3]))
     L.append(row("Largest root of the factor VAR", *[n(f"b1.largest_root.{c}", 3) for c in V3]))
     L.append(panel_head("B. Shares of the change from the effect under the published dating", 4))
-    L.append(row("", "", "To three factors", "To two factors"))
     sh2 = "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant"
     for k, lab in (("u2_2021m1_m3", "Shocks of January--March 2021"), ("propagation_F", "Propagation through the conventional factors"),
                    ("propagation_CF", "Terms through the COVID factor")):
         L.append(row(lab, "", n1(f"b1.shapley_inv.{k}", 2), n1(f"{sh2}.{k}", 2)))
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tabD2_accounting.tex", L)
 
 
@@ -892,14 +905,14 @@ def table_D2():
 def table_E1():
     ex = "Table E.I"
     n = lambda i, nd: N(i, nd, ex, MAIN)
-    C = r"@{}>{\raggedright\arraybackslash}p{8.2cm}*{2}{>{\centering\arraybackslash}p{2.1cm}}@{}"
-    L = [rf"\begin{{tabular}}{{{C}}}", r"\toprule", row("", PD, "Correctly dated"), r"\midrule"]
+    C = r"@{\extracolsep{\fill}}lcc@{}"
+    L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule", row("", r"\shortstack{Published\\dating}", r"\shortstack{Correctly\\dated}"), r"\midrule"]
     for k in range(1, 7):
         L.append(row(f"Eigenvalue {k}", n(f"dg.eig{k}.as_read", 2), n(f"dg.eig{k}.corrected", 2)))
     L.append(r"\addlinespace[3pt]")
     L.append(row("Largest gap to the union of the blocks' eigenvalues", n("dg.union_gap.as_read", 2), n("dg.union_gap.corrected", 2)))
     L.append(row("Mean absolute correlation between the 19 and the other series", n("dg.crossblock_corr.as_read", 3), n("dg.crossblock_corr.corrected", 3)))
-    L += [r"\bottomrule", r"\end{tabular}"]
+    L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tabE1_eigen.tex", L)
 
 
@@ -929,7 +942,7 @@ def figure_E1():
         assert x[np.nanargmax(a)] == LED[f"dg.scan_{tag}_kstar.as_read"]["value"] and x[np.nanargmax(c)] == LED[f"dg.scan_{tag}_kstar.corrected"]["value"]
         close(np.nanmax(a), LED[f"dg.scan_{tag}_r2_kstar.as_read"]["value"], 1e-9, f"scan {wb} R2 at k*")
         USED.setdefault(ex, []).extend([f"dg.scan_{tag}_kstar.as_read", f"dg.scan_{tag}_kstar.corrected", f"dg.scan_{tag}_r2_kstar.as_read"])
-    fig, ((a, b),) = new_fig(6.2, 1, 2, left=1.05, right=0.4, top=0.55, bottom=1.45, wsp=0.6)
+    fig, ((a, b),) = new_fig(6.5, 1, 2, left=1.05, right=0.4, top=0.55, bottom=1.75, wsp=0.6)   # legend 3 mm further below the axis labels
     for ax, wb, t in ((a, "IP Markets", "Panel A: Markets workbook"), (b, "IP Industries", "Panel B: Industries workbook")):
         ax.plot(x, arr(p[wb]["corrected"]), **ST["corrected"])
         ax.plot(x, arr(p[wb]["asread"]), **ST["as_read"])

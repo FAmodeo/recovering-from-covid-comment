@@ -7431,6 +7431,8 @@
   "output/results/original_code_match.json": "identical",
   "output/results/start1960.json": "identical",
   "output/results/sw_figures.json": "identical",
+  "output/series/ip_correctly_dated.csv": "identical",
+  "output/series/ip_correctly_dated_list.csv": "identical",
   "output/exhibits_ids.json": "identical"
  },
  "summary": {
@@ -7442,6 +7444,9 @@
   },
   "output/results": {
    "identical": 8
+  },
+  "output/series": {
+   "identical": 2
   }
  },
  "verdict": "PASS"

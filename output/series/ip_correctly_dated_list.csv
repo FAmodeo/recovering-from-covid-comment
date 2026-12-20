@@ -1,0 +1,33 @@
+name,description,workbook,factor_series
+IPFPNSS,IP:Mk: Final products and nonindustrial supplies,G17_Markets.xlsx,no
+IPCONGD,IP:Mk: Consumer goods,G17_Markets.xlsx,no
+IPDCONGD,IP:Mk: CG: Durable,G17_Markets.xlsx,no
+IPB51110S,IP:Mk: CG:D:Automotive products,G17_Markets.xlsx,yes
+IPB51121S,IP:Mk: CG:D: Home electronics,G17_Markets.xlsx,yes
+IPB51122S,IP:Mk: CG:D: Appliances furniture carpeting,G17_Markets.xlsx,yes
+IPB51123S,IP:Mk: CG:D: Miscellaneous goods,G17_Markets.xlsx,yes
+IPNCONGD,IP:Mk: CG: Nondurable,G17_Markets.xlsx,no
+IPB51210S,IP:Mk: CG:ND:Non-energy,G17_Markets.xlsx,yes
+IPB51211S,IP:Mk: CG:ND:NE:Foods and tobacco,G17_Markets.xlsx,yes
+IPB51212S,IP:Mk: CG:ND:NE:Clothing,G17_Markets.xlsx,yes
+IPB51213S,IP:Mk: CG:ND:NE:Chemical Products,G17_Markets.xlsx,yes
+IPB51214S,IP:Mk: CG:ND:NE:Paper products,G17_Markets.xlsx,yes
+IPB51220S,IP:Mk: CG:ND:Energy,G17_Markets.xlsx,yes
+IPBUSEQ,IP:Mk: Business equipment,G17_Markets.xlsx,no
+IPB52110S,IP:Mk: BE: Transit,G17_Markets.xlsx,yes
+IPB52120S,IP:Mk: BE:Information processing,G17_Markets.xlsx,yes
+IPB52130S,IP:Mk: BE:Industrial and other,G17_Markets.xlsx,yes
+IPB52300S,IP:Mk: Defense and space equipment,G17_Markets.xlsx,yes
+IPB54100S,IP:Mk: Construction supplies,G17_Markets.xlsx,yes
+IPB54200S,IP:Mk: Business supplies,G17_Markets.xlsx,yes
+IPMAT,IP:Mk: Materials,G17_Markets.xlsx,no
+IPZ53010S,IP:Mk: MAT:Non-energy,G17_Markets.xlsx,no
+IPDMAT,IP:Mk: MAT:NE:Durable,G17_Markets.xlsx,yes
+IPNMAT,IP:Mk: MAT:NE:Nondurable,G17_Markets.xlsx,yes
+IPB53300S,IP:Mk: MAT:Energy,G17_Markets.xlsx,yes
+IPMANSICS,IP:Ind: Manufacturing SIC,G17_Industries.xlsx,no
+IPMAN,IP:Ind: Manufacturing NAICS,G17_Industries.xlsx,no
+IPDMAN,IP:Ind: MAN: Durable manufacturing,G17_Industries.xlsx,no
+IPNMAN,IP:Ind: MAN: Nondurable manufacturing,G17_Industries.xlsx,no
+IPMINE,IP:Ind: Mining,G17_Industries.xlsx,no
+IPUTIL,IP:Ind: Utilities,G17_Industries.xlsx,no

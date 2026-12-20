@@ -97,14 +97,14 @@ ref_sums, CK = {}, ROOT / "output/CHECKSUMS.sha256"
 for line in (CK.read_text().splitlines() if CK.exists() else []):
     h, f = line.split("  ", 1); ref_sums[f] = h
 files = {}
-for pat in ("output/tables/*.tex", "output/figures/*.pdf", "output/results/*.json", "output/exhibits_ids.json"):
+for pat in ("output/tables/*.tex", "output/figures/*.pdf", "output/results/*.json", "output/series/*.csv", "output/exhibits_ids.json"):
     for f in sorted(set(str(p.relative_to(ROOT)) for p in ROOT.glob(pat)) | {f for f in ref_sums if Path(f).match(pat)}):
         p = ROOT / f
         files[f] = "missing" if not p.exists() else ("not in the reference" if f not in ref_sums else ("identical" if sha(p) == ref_sums[f] else "differs"))
 group = lambda pre: {k: v for k, v in files.items() if k.startswith(pre)}
-summ = {g: {s: sum(1 for v in group(g).values() if v == s) for s in sorted(set(group(g).values()))} for g in ("output/tables", "output/figures", "output/results")}
+summ = {g: {s: sum(1 for v in group(g).values() if v == s) for s in sorted(set(group(g).values()))} for g in ("output/tables", "output/figures", "output/results", "output/series")}
 
-tables_ok = (all(v == "identical" for v in group("output/tables").values()) and len(group("output/tables")) > 0) or not ref_sums
+tables_ok = (all(v == "identical" for v in {**group("output/tables"), **group("output/series")}.values()) and len(group("output/tables")) > 0 and len(group("output/series")) > 0) or not ref_sums
 if not ref_sums:
     print("output/CHECKSUMS.sha256 not found: files not compared")
 ledger_ok = cnt.get("FAIL", 0) == 0

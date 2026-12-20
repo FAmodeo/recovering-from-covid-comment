@@ -280,7 +280,7 @@
   "fact.appendix1_ip_eq_asread": "L3",
   "val.appendix1": "L1",
   "fact.appendix1_rows": "L1",
-  "val.table3_all_cells": "L2"
+  "val.table3_all_cells": "L3"
  },
  "Table C.I": {
   "t3.IPMANSICS.1960-1989.published": "LP",
@@ -472,12 +472,12 @@
   "b1.largest_root.as_read": "L3",
   "b1.largest_root.corrected_3F": "L3",
   "b1.largest_root.corrected_2F": "L3",
-  "b1.shapley_inv.u2_2021m1_m3": "L1",
-  "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant.u2_2021m1_m3": "L1",
-  "b1.shapley_inv.propagation_F": "L2",
-  "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant.propagation_F": "L2",
-  "b1.shapley_inv.propagation_CF": "L1",
-  "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant.propagation_CF": "L1"
+  "b1.shapley_inv.u2_2021m1_m3": "L3",
+  "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant.u2_2021m1_m3": "L3",
+  "b1.shapley_inv.propagation_F": "L3",
+  "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant.propagation_F": "L3",
+  "b1.shapley_inv.propagation_CF": "L3",
+  "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant.propagation_CF": "L3"
  },
  "Table D.III": {
   "t2A.Qpcegoods.as_read": "L3",

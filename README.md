@@ -1,10 +1,10 @@
 # Replication package for "Recovering from COVID: Comment"
 
-Francesco Amodeo, Johns Hopkins University. Package version of 2026-12-19.
+Francesco Amodeo, Johns Hopkins University. Package version of 2026-12-20.
 
 ## Overview
 
-The comment shows that the reading scripts of Stock and Watson (2025) place 32 industrial production series from the Federal Reserve's G.17 workbooks 240 months late (`IP_Markets_Data.m:11` and `IP_Industries_Data.m:11` set `First_Obs = [1939 1]` for workbooks that start in January 1919), and rebuilds every affected result correctly dated. This package reproduces every table, figure and number of the comment and of its online appendix: 4 exhibits in the main text, 20 in the appendix, and the 904 numbers listed in `output/ledger.json`.
+The comment shows that the reading scripts of Stock and Watson (2025) place 32 industrial production series from the Federal Reserve's G.17 workbooks 240 months late (`IP_Markets_Data.m:11` and `IP_Industries_Data.m:11` set `First_Obs = [1939 1]` for workbooks that start in January 1919), and rebuilds every affected result correctly dated. This package reproduces every table, figure and number of the comment and of its online appendix: 4 exhibits in the main text, 20 in the appendix, and the 904 numbers listed in `output/ledger.json`. It also writes the 32 misdated series correctly dated, with their list, to `output/series/`.
 
 The Python code reads Stock and Watson's replication files as data, rebuilds their results with the 32 series as their code reads them (the published dating, called "as read" in the code and the results files) and correctly dated ("corrected": `First_Obs = [1919 1]` in those two readers and nothing else), and writes everything to `output/`. One command runs it all and checks the result against the reference (`./run_all.sh`, about 20 minutes). An optional check runs Stock and Watson's own MATLAB and Stata code, as shipped and with the two-line fix, and matches it with the Python results (`original/run_original.sh`). The number-of-factors statistics the comment prints (Bai and Ng criterion, trace R²) are those of the authors' own routine in that run; the package ships the run's results file, so the Python run needs no MATLAB.
 
@@ -27,7 +27,7 @@ The Stock and Watson package assembles public series from FRED (Federal Reserve 
 - `pdftotext` from Poppler (26.09.0 used), to read the paper's text.
 - LaTeX with the Computer Modern fonts (TeX Live 2026 used): the figures set their text with matplotlib's `usetex`.
 - Optional, for the original-code check: MATLAB (R2026a Update 3 used) and Stata (StataNow 19.5 SE used). The MATLAB installation used had, among others, the Statistics and Machine Learning, Econometrics and Optimization toolboxes; which toolboxes the scripts strictly require was not determined.
-- Hardware and time of the reference run: Apple silicon laptop, macOS 27.3, one core; `./run_all.sh` took 18 minutes (1,088 s; steps 1 and 2 take 16 of them); `original/run_original.sh` took 2.5 minutes (151 s). Peak memory 0.3 GB.
+- Hardware and time of the reference run: Apple silicon laptop, macOS 27.3, one core; `./run_all.sh` took 19 minutes (1,114 s; steps 1 and 2 take 16 of them); `original/run_original.sh` took 2.5 minutes (151 s). Peak memory 0.3 GB.
 - No random numbers are drawn. `code/mechanism.py` fixes linear algebra to one thread; elsewhere a different linear-algebra library can move the last digits, which the check below tolerates.
 
 ## Instructions
@@ -51,7 +51,8 @@ The Stock and Watson package assembles public series from FRED (Federal Reserve 
 | 7 | `code/facts.py` | `output/results/facts.json` | counts, settings, dates and simple functions of the results above and of `original_code_match.json` |
 | 8 | `code/ledger.py` | `output/ledger_reproduced.json` | every ledger entry read again from the results just written |
 | 9 | `code/exhibits.py` | `output/tables/*.tex`, `output/figures/*.pdf`, `output/exhibits_ids.json` | every table and figure, from `output/ledger_reproduced.json` and the results files; no number is typed by hand |
-| 10 | `code/verify.py` | `output/reproduction_report.json` | the check described under "How the number audit works" |
+| 10 | `code/series.py` | `output/series/ip_correctly_dated.csv`, `output/series/ip_correctly_dated_list.csv` | the 32 industrial production series that the readers misdate, each value at the date printed in its own workbook, monthly 1959:M1–2024:M11 in the units of the G.17 workbooks (index levels), and their names, descriptions, workbooks and whether they enter the estimation of the factors |
+| 11 | `code/verify.py` | `output/reproduction_report.json` | the check described under "How the number audit works" |
 
 Two tools work on the comment's LaTeX sources, which are not part of the package: `code/audit_numbers.py` and `code/audit_whitelist_build.py` (see below). Some keys inside the results files contain `sw_check`, an earlier name of `swlib`.
 
@@ -110,7 +111,11 @@ One entry is not recomputed: `val.fig16_max_gap_verifier`, a gap measured by a s
 
 ## Reference run
 
-On 2026-12-19, a fresh copy of this package, with the inputs placed as above (Brookings' `ReplicationFiles.zip` unzipped, the Brookings PDF, both optional packages) and every output that `./run_all.sh` writes deleted first, gave the following. `./run_all.sh` ran in 1,088 s and `original/run_original.sh` in 151 s. `code/verify.py` then reported 903 of the 904 ledger entries reproduced: 817 recomputed (708 within 1e-9, 101 exactly, and 8 readings of the published figures within 1e-5, of which 3 moved, by at most 1.1e-6; 24 of the 817 read from the run of the MATLAB code) and 86 published values found on their cited pages; the one entry not recomputed is `val.fig16_max_gap_verifier`. All 13 tables, 11 figures and 8 results files, and every other file listed in `output/CHECKSUMS.sha256` (36 files), were byte-identical to the reference. Verdict: PASS (`output/reproduction_report.json`). The tables and figures are also identical to those of the comment's draft of that date, the tables apart from their first line, which names this package's driver.
+On 2026-12-20, a fresh copy of this package, with the inputs placed as above (Brookings' `ReplicationFiles.zip` unzipped, the Brookings PDF, both optional packages) and every output that `./run_all.sh` writes deleted first, gave the following. `./run_all.sh` ran in 1,114 s; `original/run_original.sh` was last run on 2026-12-19 (151 s), and its results file is unchanged. `code/verify.py` then reported 903 of the 904 ledger entries reproduced: 817 recomputed (708 within 1e-9, 101 exactly, and 8 readings of the published figures within 1e-5, of which 3 moved, by at most 1.1e-6; 24 of the 817 read from the run of the MATLAB code) and 86 published values found on their cited pages; the one entry not recomputed is `val.fig16_max_gap_verifier`. All 13 tables, 11 figures, 8 results files and 2 series files, and every other file listed in `output/CHECKSUMS.sha256` (38 files), were byte-identical to the reference. Verdict: PASS (`output/reproduction_report.json`). The tables and figures are those of the published comment and its online appendix; the tables differ only in their first line, which names this package's driver.
+
+## License
+
+The code (`code/`, `original/` and `run_all.sh`) is released under the MIT License, and everything else written for this package (this README and `output/`) under the Creative Commons Attribution 4.0 International License (CC BY 4.0); see `LICENSE`. The inputs are not part of the package and keep their providers' terms (see "Data availability and provenance").
 
 ## References
 

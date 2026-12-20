@@ -929,7 +929,7 @@
    "kind": "diagnostic",
    "exhibit": "validation; Table 3",
    "sw_page": 333,
-   "status": "two_checks",
+   "status": "three_checks",
    "source": {
     "file": "output/results/facts.json",
     "path": [
@@ -8075,7 +8075,7 @@
    "kind": "diagnostic",
    "exhibit": "§4.3; appendix D",
    "sw_page": null,
-   "status": "one_check",
+   "status": "three_checks",
    "source": {
     "file": "output/results/mechanism.json",
     "path": [
@@ -8099,7 +8099,7 @@
    "kind": "diagnostic",
    "exhibit": "§4.3; appendix D",
    "sw_page": null,
-   "status": "two_checks",
+   "status": "three_checks",
    "source": {
     "file": "output/results/mechanism.json",
     "path": [
@@ -8123,7 +8123,7 @@
    "kind": "diagnostic",
    "exhibit": "§4.3; appendix D",
    "sw_page": null,
-   "status": "one_check",
+   "status": "three_checks",
    "source": {
     "file": "output/results/mechanism.json",
     "path": [
@@ -8170,7 +8170,7 @@
    "kind": "diagnostic",
    "exhibit": "appendix D",
    "sw_page": null,
-   "status": "one_check",
+   "status": "three_checks",
    "source": {
     "file": "output/results/mechanism.json",
     "path": [
@@ -8194,7 +8194,7 @@
    "kind": "diagnostic",
    "exhibit": "appendix D",
    "sw_page": null,
-   "status": "two_checks",
+   "status": "three_checks",
    "source": {
     "file": "output/results/mechanism.json",
     "path": [
@@ -8218,7 +8218,7 @@
    "kind": "diagnostic",
    "exhibit": "appendix D",
    "sw_page": null,
-   "status": "one_check",
+   "status": "three_checks",
    "source": {
     "file": "output/results/mechanism.json",
     "path": [
