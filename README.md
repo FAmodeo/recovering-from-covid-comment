@@ -115,7 +115,7 @@ On 2026-12-20, a fresh copy of this package, with the inputs placed as above (Br
 
 ## License
 
-The code (`code/`, `original/` and `run_all.sh`) is released under the MIT License, and everything else written for this package (this README and `output/`) under the Creative Commons Attribution 4.0 International License (CC BY 4.0); see `LICENSE`. The inputs are not part of the package and keep their providers' terms (see "Data availability and provenance").
+The code (`code/`, `original/` and `run_all.sh`) is released under the MIT License (`LICENSE`). Everything else written for this package (this README and `output/`) is released under the Creative Commons Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. The inputs are not part of the package and keep their providers' terms (see "Data availability and provenance").
 
 ## References
 

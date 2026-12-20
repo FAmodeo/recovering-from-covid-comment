@@ -1,12 +1,3 @@
-This package uses two licenses.
-
-1. Code: the files in code/ and original/, and run_all.sh, are released under the MIT License below.
-2. Everything else written for this package (README.md and the files in output/) is released under the Creative Commons
-   Attribution 4.0 International License (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
-
-The input data and the Stock and Watson replication files are not part of this package and remain under the terms of
-their providers (README.md, "Data availability and provenance").
-
 MIT License
 
 Copyright (c) 2026 Francesco Amodeo
