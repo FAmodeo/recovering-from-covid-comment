@@ -1,0 +1,22 @@
+--- a/Data/IndustrialProduction/IP_Markets_Data.m
++++ b/Data/IndustrialProduction/IP_Markets_Data.m
+@@ -8,7 +8,7 @@
+ n_series_series_file = 32;    % Number of Series in Series File
+ n_series_data_file = 33;      % Number of Series in Data File
+ n_codes_series_file = 5;
+-First_Obs = [1939 1];
++First_Obs = [1919 1];
+ Last_Obs = [2024 11];
+ nperiod = 12;          % Periods per year
+ Sdesc_Prefix = 'IP:Mk: ';  % Preface for Series Descriptions   
+--- a/Data/IndustrialProduction/IP_Industries_Data.m
++++ b/Data/IndustrialProduction/IP_Industries_Data.m
+@@ -8,7 +8,7 @@
+ n_series_series_file = 28;    % Number of Series in Series File
+ n_series_data_file = 28;      % Number of Series in Data File
+ n_codes_series_file = 5;
+-First_Obs = [1939 1];
++First_Obs = [1919 1];
+ Last_Obs = [2024 11];
+ nperiod = 12;          % Periods per year
+ Sdesc_Prefix = 'IP:Ind: ';  % Preface for Series Descriptions   

@@ -1,0 +1,64 @@
+--- a/Matlab/Factor_Model_monthly.m
++++ b/Matlab/Factor_Model_monthly.m
+@@ -7,7 +7,7 @@
+ % Indicator for montly or quarterly data
+ i_monthly = 1;
+ i_quarterly = 0;
+-n_fac = 3;        % Number of Pre-Covid Factors
++n_fac = 2;        % Number of Pre-Covid Factors
+ 
+ % In-Sample PCs
+ In_Sample_Rslt;
+--- a/Matlab/Factor_Model_quarterly.m
++++ b/Matlab/Factor_Model_quarterly.m
+@@ -7,7 +7,7 @@
+ % Indicator for montly or quarterly data
+ i_monthly = 0;
+ i_quarterly = 1;
+-n_fac = 3;        % Number of Pre-Covid Factors
++n_fac = 2;        % Number of Pre-Covid Factors
+ 
+ % In-Sample PCs
+ In_Sample_Rslt;
+--- a/Matlab/VAR_Ftilde_CounterFactual.m
++++ b/Matlab/VAR_Ftilde_CounterFactual.m
+@@ -7,7 +7,7 @@
+ % Indicator for montly or quarterly data
+ i_monthly = 1;
+ i_quarterly = 0;
+-n_fac = 3;        % Number of Pre-Covid Factors
++n_fac = 2;        % Number of Pre-Covid Factors
+ 
+ % In-Sample PCs
+ In_Sample_Rslt;
+--- a/Matlab/F1F2_VAR_Split_Sample.m
++++ b/Matlab/F1F2_VAR_Split_Sample.m
+@@ -7,7 +7,7 @@
+ % Indicator for montly or quarterly data
+ i_monthly = 1;
+ i_quarterly = 0;
+-n_fac = 3;        % Number of Pre-Covid Factors
++n_fac = 2;        % Number of Pre-Covid Factors
+ 
+ % In-Sample PCs
+ In_Sample_Rslt;
+--- a/Matlab/lambda_eos_andrews_test.m
++++ b/Matlab/lambda_eos_andrews_test.m
+@@ -7,7 +7,7 @@
+ % Indicator for montly or quarterly data
+ i_monthly = 1;
+ i_quarterly = 0;
+-n_fac = 3;        % Number of Pre-Covid Factors
++n_fac = 2;        % Number of Pre-Covid Factors
+ 
+ % In-Sample PCs
+ In_Sample_Rslt;
+@@ -51,7 +51,7 @@
+ pvalue_mat = NaN(n_series,1);
+ for i = 1:n_series
+     Y = Data.Std(:,i);
+-    X = f_eta_resid(:,1:3);
++    X = f_eta_resid(:,1:n_fac);
+     Y1 = Y(ismpl_base);
+     X1 = X(ismpl_base,:);
+     tmp = packr([Y1 X1]);

@@ -1,0 +1,461 @@
+{
+ "and.expected_10pct": {
+  "how": "10 percent of the series tested (core.json A15_andrews)",
+  "value": 12.8
+ },
+ "apr.corr_C_as_read_vs_corrected_3F.from_2020m7": {
+  "how": "core.json A5_model_m: correlation of C as read and corrected (3F), 2020m7-2024m9",
+  "value": 0.9930441533144069
+ },
+ "apr.corr_C_as_read_vs_corrected_3F.without_2020m4": {
+  "how": "core.json A5_model_m: correlation of C as read and corrected (3F) without 2020m4",
+  "value": 0.9991458623802318
+ },
+ "apr.table2A_share_abs_change_april.as_read_to_corrected_2F": {
+  "how": "april2020.json: sum of |change in the April 2020 terms| over sum of |change in the 22 Table 2A loadings|, as read 3F to corrected_2F",
+  "value": 0.8035398052259209
+ },
+ "apr.table2A_share_abs_change_april.as_read_to_corrected_3F": {
+  "how": "april2020.json: sum of |change in the April 2020 terms| over sum of |change in the 22 Table 2A loadings|, as read 3F to corrected_3F",
+  "value": 0.7359406487105741
+ },
+ "b1.impact_response": {
+  "how": "mechanism.json B1_accounting: response of log PCE in the first month to a unit PCE-factor shock",
+  "value": 0.4903995914064656
+ },
+ "cfx.pce_gap_max2022.as_read": {
+  "how": "core.json A13_fig16: largest monthly PCE gap in 2022",
+  "value": 5.332440023160956
+ },
+ "cfx.pce_gap_max2022.corrected_2F": {
+  "how": "core.json A13_fig16: largest monthly PCE gap in 2022",
+  "value": 2.5815980735639954
+ },
+ "cfx.pce_gap_max2022.corrected_3F": {
+  "how": "core.json A13_fig16: largest monthly PCE gap in 2022",
+  "value": 1.8700186887187442
+ },
+ "cfx.pce_gap_min2022.as_read": {
+  "how": "core.json A13_fig16: smallest monthly PCE gap in 2022",
+  "value": 3.287745452513846
+ },
+ "cfx.pce_gap_min2022.corrected_2F": {
+  "how": "core.json A13_fig16: smallest monthly PCE gap in 2022",
+  "value": 1.747271755603741
+ },
+ "cfx.pce_gap_min2022.corrected_3F": {
+  "how": "core.json A13_fig16: smallest monthly PCE gap in 2022",
+  "value": 1.6224904340219837
+ },
+ "cfx.pce_gap_slope2022.as_read": {
+  "how": "core.json A13_fig16: (gap 2022m12 - gap 2021m12) / 12",
+  "value": 0.18709435032624455
+ },
+ "cfx.pce_gap_slope2022.corrected_2F": {
+  "how": "core.json A13_fig16: (gap 2022m12 - gap 2021m12) / 12",
+  "value": 0.07825246014148135
+ },
+ "cfx.pce_gap_slope2022.corrected_3F": {
+  "how": "core.json A13_fig16: (gap 2022m12 - gap 2021m12) / 12",
+  "value": 0.02622198943313947
+ },
+ "cfx.ur_decline_raw": {
+  "how": "mechanism.json B6_side: decline of the CPS unemployment rate 2021m3-2021m12, log points a year",
+  "display": [
+   "0.58",
+   "0.580"
+  ]
+ },
+ "dg.scan_flagged.as_read": {
+  "how": "mechanism.json B4_scan: workbooks flagged as read",
+  "value": 2
+ },
+ "dg.scan_flagged.corrected": {
+  "how": "mechanism.json B4_scan: workbooks flagged, corrected",
+  "value": 0
+ },
+ "dg.scan_rule_min_r2_gain": {
+  "how": "mechanism.json B4_scan rule",
+  "value": 0.1
+ },
+ "dg.scan_rule_min_shift_months": {
+  "how": "mechanism.json B4_scan rule",
+  "value": 12
+ },
+ "f11.F2_top3.as_read": {
+  "how": "sw_figures.json A12 code_3F_theirs: three largest F2 after 2020m8 (2021-03, 2021-01, 2023-01)",
+  "display": [
+   "5.17",
+   "2.06",
+   "1.74"
+  ]
+ },
+ "f11.F2_top3.corrected_2F": {
+  "how": "sw_figures.json A12 fixed_2F_theirs: three largest F2 after 2020m8 (2021-03, 2023-01, 2021-01)",
+  "display": [
+   "5.65",
+   "2.40",
+   "2.15"
+  ]
+ },
+ "f11.F2_top3.corrected_3F": {
+  "how": "sw_figures.json A12 fixed_3F_theirs: three largest F2 after 2020m8 (2021-03, 2023-01, 2021-01)",
+  "display": [
+   "6.21",
+   "2.68",
+   "2.36"
+  ]
+ },
+ "f12.panel_A": {
+  "how": "mechanism.json B6_side: series that panel A of Figure 12 draws (label 'PCE')",
+  "display": [
+   "PCE"
+  ]
+ },
+ "f12.panel_B": {
+  "how": "mechanism.json B6_side: series that panel B of Figure 12 draws (label 'services')",
+  "display": [
+   "services"
+  ]
+ },
+ "f12.panel_C": {
+  "how": "mechanism.json B6_side: series that panel C of Figure 12 draws (label 'goods')",
+  "display": [
+   "durables"
+  ]
+ },
+ "f12.panel_D": {
+  "how": "mechanism.json B6_side: series that panel D of Figure 12 draws (label 'durables')",
+  "display": [
+   "nondurables"
+  ]
+ },
+ "f12.panel_E": {
+  "how": "mechanism.json B6_side: series that panel E of Figure 12 draws (label 'nondurables')",
+  "display": [
+   "food services and accommodations"
+  ]
+ },
+ "f12.panel_F": {
+  "how": "mechanism.json B6_side: series that panel F of Figure 12 draws (label 'food services and accommodations')",
+  "display": [
+   "transportation services"
+  ]
+ },
+ "f12.stretch_beta_rowF": {
+  "how": "sw_figures.json A12: vertical stretch of the published line art in row F of Figure 12 (beta, three decimals)",
+  "value": 1.013,
+  "display": [
+   "1.013",
+   "1.30"
+  ]
+ },
+ "fact.appendix1_ip_eq_asread": {
+  "how": "core.json A2_appendix1: printed start dates of the 32 misdated series equal to the as read first dates",
+  "value": 32
+ },
+ "fact.appendix1_ip_eq_corrected": {
+  "how": "core.json A2_appendix1: printed start dates of the 32 misdated series equal to the corrected first dates",
+  "value": 6
+ },
+ "fact.appendix1_match_asread": {
+  "how": "core.json A2_appendix1: printed rows equal to the data as read",
+  "value": 151
+ },
+ "fact.archive_markets_first_date": {
+  "how": "series columns of the Monthly sheet of archive/G17_Markets.xlsx, whose first date is 1939m1",
+  "value": 32
+ },
+ "fact.archive_markets_updated": {
+  "how": "README sheet of archive/G17_Markets.xlsx",
+  "display": [
+   "2024-04-16"
+  ]
+ },
+ "fact.balanced_window": {
+  "how": "mechanism.json B3_block: months in the window where all 77 factor series are observed",
+  "value": 336
+ },
+ "fact.cells_read_kept_1939_2024": {
+  "how": "non-missing cells the two readers read for the series they keep (Code_3 not 0), 1939m1-2024m11",
+  "value": 20452
+ },
+ "fact.covid_sample_asread": {
+  "how": "sheet dates that the readers place at 2020m3 and 2024m9",
+  "display": [
+   "2000m3",
+   "2004m9"
+  ]
+ },
+ "fact.current_markets_n_series": {
+  "how": "series columns of the Monthly sheet of G17_Markets.xlsx",
+  "value": 33
+ },
+ "fact.current_markets_updated": {
+  "how": "README sheet of G17_Markets.xlsx",
+  "display": [
+   "2024-12-17"
+  ]
+ },
+ "fact.fig15C_n_sectors": {
+  "how": "core.json A16_table3_fig15: points in Figure 15C",
+  "value": 19
+ },
+ "fact.first_obs_industries": {
+  "how": "IP_Industries_Data.m:11",
+  "display": [
+   "1939m1",
+   "[1939 1]"
+  ]
+ },
+ "fact.first_obs_markets": {
+  "how": "IP_Markets_Data.m:11",
+  "display": [
+   "1939m1",
+   "[1939 1]"
+  ]
+ },
+ "fact.first_obs_summary": {
+  "how": "IP_Summary_Data.m:11",
+  "display": [
+   "1919m1"
+  ]
+ },
+ "fact.ipman_start_asread": {
+  "how": "core.json A1_readers: first observation of IPMAN in the data set as read",
+  "display": [
+   "1992:M1"
+  ]
+ },
+ "fact.ipman_start_corrected": {
+  "how": "core.json A1_readers: first observation of IPMAN correctly dated",
+  "display": [
+   "1972:M1"
+  ]
+ },
+ "fact.last_sheet_date_read_asread": {
+  "how": "sheet date of the last row the Markets reader reads: first sheet date + rows read - 1",
+  "display": [
+   "2004m11"
+  ]
+ },
+ "fact.msw2021_industries_first_obs": {
+  "how": "Maroz-Stock-Watson (2021) package, IP_Industries_Data.m:11; its workbook starts in 1919m1 (same date)",
+  "display": [
+   "1919m1",
+   "[1919 1]"
+  ]
+ },
+ "fact.msw2021_markets_first_obs": {
+  "how": "Maroz-Stock-Watson (2021) package, IP_Markets_Data.m:11; its workbook starts in 1939m1 (same date)",
+  "display": [
+   "1939m1",
+   "[1939 1]"
+  ]
+ },
+ "fact.n_factor_series": {
+  "how": "mechanism.json B3_block: N_A + N_B",
+  "value": 77
+ },
+ "fact.n_misdated_readers": {
+  "how": "core.json A1_readers: reader scripts whose First_Obs differs from their sheet",
+  "value": 2
+ },
+ "fact.n_monthly_series": {
+  "how": "core.json A5_model_m: series in the monthly data set",
+  "value": 128
+ },
+ "fact.n_nonfactor_misdated": {
+  "how": "core.json A1_readers: series moved minus factor series moved",
+  "value": 13
+ },
+ "fact.n_quarterly_own": {
+  "how": "core.json A2_appendix1: stored series minus the monthly ones",
+  "value": 23
+ },
+ "fact.shift_months": {
+  "how": "First_Obs of the two readers minus the first sheet date, in months",
+  "value": 240
+ },
+ "fact.workbook_first_date": {
+  "how": "first date of the Monthly sheet of G17_Markets.xlsx, G17_Industries.xlsx and G17_Summary.xlsx",
+  "display": [
+   "1919m1",
+   "January 1919"
+  ]
+ },
+ "nf.gap_k2_minus_k1.corrected": {
+  "how": "original_code_match.json (their routine): Bai-Ng at k = 2 minus k = 1, corrected",
+  "value": 0.00042374648796680847
+ },
+ "nf.gap_k3_minus_k1.corrected": {
+  "how": "original_code_match.json (their routine): Bai-Ng at k = 3 minus k = 1, corrected",
+  "value": 0.002043164192729735
+ },
+ "nf.gap_k3_minus_k2.as_read": {
+  "how": "original_code_match.json (their routine): Bai-Ng at k = 3 minus k = 2, as read",
+  "value": 0.0003464919692867108
+ },
+ "nf.thresholds_unbalanced": {
+  "how": "mechanism.json B3_block: threshold and marginal trace R2, as read 2->3 and corrected 1->2",
+  "display": [
+   "0.0518",
+   "0.0515",
+   "0.0527",
+   "0.0523"
+  ]
+ },
+ "sw.ratio_sd.as_read": {
+  "how": "sw_figures.json A9 code_3F_theirs: Gamma_services / Gamma_goods",
+  "value": -3.832583528506406
+ },
+ "sw.ratio_sd.corrected_2F": {
+  "how": "sw_figures.json A9 fixed_2F_theirs: Gamma_services / Gamma_goods",
+  "value": -2.2684024530152964
+ },
+ "sw.ratio_sd.corrected_3F": {
+  "how": "sw_figures.json A9 fixed_3F_theirs: Gamma_services / Gamma_goods",
+  "value": -2.1266378360252682
+ },
+ "sw.regression_weight.as_read": {
+  "how": "sw_figures.json A9 code_3F_theirs: |weight_regression_growth_units|",
+  "value": 4.259489071623372
+ },
+ "sw.regression_weight.corrected_2F": {
+  "how": "sw_figures.json A9 fixed_2F_theirs: |weight_regression_growth_units|",
+  "value": 4.447669367702521
+ },
+ "sw.regression_weight.corrected_3F": {
+  "how": "sw_figures.json A9 fixed_3F_theirs: |weight_regression_growth_units|",
+  "value": 4.492438518853799
+ },
+ "sw.weight_from_printed_gammas.as_read": {
+  "how": "sw_figures.json A9 code_3F_theirs: |(Gamma_s/sd_s)/(Gamma_g/sd_g)| with the loadings rounded to one decimal as printed",
+  "value": 13.577539476474506
+ },
+ "t2B.cps_employment.as_read": {
+  "how": "core.json A10_table2B as_read_3F_theirs: Gamma of CE16OV (2020Q2 normalization)",
+  "value": -10.112440210566913
+ },
+ "t3.IPMAN_naics.as_read.2019Q4": {
+  "how": "smoothed growth of IPMAN at 2019Q4 as read, computed as Table 3 (Trend_Change_AndScatter.m:57-79)",
+  "value": 5.064247605661178
+ },
+ "t3.last_column_2024Q3": {
+  "how": "mechanism.json B6_side: Table 3 rows whose last column matches 2024Q3",
+  "value": 23
+ },
+ "tf.r2_F3_on19_8complete.as_read": {
+  "how": "R2 of F3 (as read) on the 8 misdated factor series observed over all of 1970m1-2020m2, with a constant",
+  "value": 0.9083593632700332
+ },
+ "tf.r2_F3_on19_asreadsample.corrected": {
+  "how": "R2 of F3 (corrected) on the 19 misdated factor series over the months where all 19 are observed as read, with a constant",
+  "value": 0.25596388488638044
+ },
+ "toy.apr2020_as_dated": {
+  "how": "core.json A17_toy",
+  "display": [
+   "-16.8",
+   "-16.76"
+  ]
+ },
+ "toy.apr2020_indpro": {
+  "how": "core.json A17_toy",
+  "display": [
+   "-14.2",
+   "-14.20"
+  ]
+ },
+ "toy.ipman_2019m1.as_dated": {
+  "how": "core.json A17_toy",
+  "display": [
+   "100.74",
+   "100.7"
+  ]
+ },
+ "val.A12_fig11_13": {
+  "how": "sw_figures.json A12 validation status",
+  "statement": "pass after undoing a line-art stretch"
+ },
+ "val.A14_fig14": {
+  "how": "sw_figures.json A14 validation: largest gap of the response lines",
+  "display": [
+   "8.9e-6"
+  ]
+ },
+ "val.A6_fig6": {
+  "how": "sw_figures.json A6 validation: largest gap",
+  "display": [
+   "8.6e-6"
+  ]
+ },
+ "val.A7_fig7": {
+  "how": "sw_figures.json A7 validation status",
+  "statement": "pass"
+ },
+ "val.A8_fig8": {
+  "how": "sw_figures.json A8 validation: largest gap",
+  "display": [
+   "0.10"
+  ]
+ },
+ "val.A9_fig9": {
+  "how": "sw_figures.json A9 validation: largest gap of the plotted lines (the 13.5 weight aside)",
+  "display": [
+   "1.2e-5"
+  ]
+ },
+ "val.appendix1": {
+  "how": "core.json A2_appendix1: printed rows equal to the data as read",
+  "value": 151
+ },
+ "val.factors_vs_saved_file": {
+  "how": "core.json A5_model_m validation",
+  "value": 4.999875748978866e-06
+ },
+ "val.fig14_sd_match": {
+  "how": "sw_figures.json A14: shock SDs that round to the printed two decimals",
+  "value": 6
+ },
+ "val.fig16_max_gap_producer": {
+  "how": "core.json A13_fig16: largest gap of the eight as-read lines to the PDF paths",
+  "value": 2.7255636191103605e-05
+ },
+ "val.matlab.bai_ng_shift_max": {
+  "how": "their routine minus the rebuild's replica, Bai-Ng for k = 1..10 in both datings: largest",
+  "value": 0.0016417959211988409
+ },
+ "val.matlab.bai_ng_shift_min": {
+  "how": "their routine minus the rebuild's replica, Bai-Ng for k = 1..10 in both datings: smallest",
+  "value": 0.0015315001296026254
+ },
+ "val.matlab.max_gap": {
+  "how": "original_code_match.json: largest gap between their MATLAB run and the rebuild over the ledger's numbers, Bai-Ng aside",
+  "value": 7.975842208907125e-13
+ },
+ "val.p307_minima_rounding": {
+  "how": "sw_figures.json A3: p. 307 minima that the as-read Figure 3 rounds to",
+  "value": 4
+ },
+ "val.table2_single_rounding": {
+  "how": "core.json A5 + A10 validation: entries rounding directly",
+  "value": 25
+ },
+ "val.table2_two_step": {
+  "how": "core.json A5 + A10 validation: entries rounding via the two-decimal CSV",
+  "value": 27
+ },
+ "val.table3_all_cells": {
+  "how": "core.json A16 validation",
+  "value": 92
+ },
+ "val.table3_ip_cells": {
+  "how": "core.json A16: IP cells of Table 3 (as read) that round to the print at two decimals",
+  "value": 16
+ },
+ "vs.closest_definition_miss": {
+  "how": "mechanism.json B7_varshares: largest miss of the closest definition (D_SSc/SS), one decimal",
+  "value": 27.6
+ }
+}

@@ -1,0 +1,9 @@
+# inputs: Stock and Watson's package, the paper and Watson's other packages are downloaded by the user (README.md), never committed
+data/*
+!data/inputs.sha256
+!data/inputs_optional.sha256
+# scratch
+work/
+__pycache__/
+*.pyc
+.DS_Store
