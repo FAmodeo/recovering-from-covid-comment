@@ -4,7 +4,7 @@ Francesco Amodeo, Johns Hopkins University. Package version of 2026-12-20.
 
 ## Overview
 
-The comment shows that the reading scripts of Stock and Watson (2025) place 32 industrial production series from the Federal Reserve's G.17 workbooks 240 months late (`IP_Markets_Data.m:11` and `IP_Industries_Data.m:11` set `First_Obs = [1939 1]` for workbooks that start in January 1919), and rebuilds every affected result correctly dated. This package reproduces every table, figure and number of the comment and of its online appendix: 4 exhibits in the main text, 20 in the appendix, and the 904 numbers listed in `output/ledger.json`. It also writes the 32 misdated series correctly dated, with their list, to `output/series/`.
+The comment shows that the reading scripts of Stock and Watson (2025) place 32 industrial production series from the Federal Reserve's G.17 workbooks 240 months late (`IP_Markets_Data.m:11` and `IP_Industries_Data.m:11` set `First_Obs = [1939 1]` for workbooks that start in January 1919), and rebuilds every affected result correctly dated. This package reproduces every table, figure and number of the comment and of its online appendix: 4 exhibits in the main text, 12 in the appendix, 8 that only this package holds (Stock and Watson's Figures 6–14 redrawn, whose numbers Appendix C of the comment reports in its text, and the misdating of the 19 series by other lengths), and the 904 numbers listed in `output/ledger.json`. It also writes the 32 misdated series correctly dated, with their list, to `output/series/`.
 
 The Python code reads Stock and Watson's replication files as data, rebuilds their results with the 32 series as their code reads them (the published dating, called "as read" in the code and the results files) and correctly dated ("corrected": `First_Obs = [1919 1]` in those two readers and nothing else), and writes everything to `output/`. One command runs it all and checks the result against the reference (`./run_all.sh`, about 20 minutes). An optional check runs Stock and Watson's own MATLAB and Stata code, as shipped and with the two-line fix, and matches it with the Python results (`original/run_original.sh`). The number-of-factors statistics the comment prints (Bai and Ng criterion, trace R²) are those of the authors' own routine in that run; the package ships the run's results file, so the Python run needs no MATLAB.
 
@@ -70,13 +70,13 @@ Every exhibit is written by `code/exhibits.py`; the ledger ids each one prints a
 | Appendix: The 32 misdated series | `tables/tabA1_series.tex` | ledger, `core.json` (A1_readers) |
 | Appendix: Validation of the rebuild under the published dating | `tables/tabB1_validation.tex` | ledger |
 | Appendix: SW's Figure 3 | `figures/figC1_fig3.pdf` | `sw_figures.json` (A3_fig3) |
-| Appendix: SW's Figure 6 | `figures/figC2_fig6.pdf` | `sw_figures.json` (A6_fig6) |
-| Appendix: SW's Figure 7 | `figures/figC3_fig7.pdf` | `sw_figures.json` (A7_fig7) |
-| Appendix: SW's Figure 8 | `figures/figC4_fig8.pdf` | `sw_figures.json` (A8_fig8) |
-| Appendix: SW's Figures 9 and 10 | `figures/figC5_fig9_10.pdf` | `sw_figures.json` (A9_fig9, A11_shocks) |
-| Appendix: SW's Figure 11 | `figures/figC6_fig11.pdf` | `sw_figures.json` (A12_fig11_13) |
-| Appendix: SW's Figures 12 and 13 | `figures/figC7_fig12_13.pdf` | `sw_figures.json` (A12_fig11_13) |
-| Appendix: SW's Figure 14 | `figures/figC8_fig14.pdf` | `sw_figures.json` (A14_fig14) |
+| Package only, numbers in Appendix C: SW's Figure 6 | `figures/figC2_fig6.pdf` | `sw_figures.json` (A6_fig6) |
+| Package only, numbers in Appendix C: SW's Figure 7 | `figures/figC3_fig7.pdf` | `sw_figures.json` (A7_fig7) |
+| Package only, numbers in Appendix C: SW's Figure 8 | `figures/figC4_fig8.pdf` | `sw_figures.json` (A8_fig8) |
+| Package only, numbers in Appendix C: SW's Figures 9 and 10 | `figures/figC5_fig9_10.pdf` | `sw_figures.json` (A9_fig9, A11_shocks) |
+| Package only, numbers in Appendix C: SW's Figure 11 | `figures/figC6_fig11.pdf` | `sw_figures.json` (A12_fig11_13) |
+| Package only, numbers in Appendix C: SW's Figures 12 and 13 | `figures/figC7_fig12_13.pdf` | `sw_figures.json` (A12_fig11_13) |
+| Package only, numbers in Appendix C: SW's Figure 14 | `figures/figC8_fig14.pdf` | `sw_figures.json` (A14_fig14) |
 | Appendix: SW's Table 3, industrial production rows, published and correctly dated | `tables/tabC1_table3.tex` | ledger, `core.json` (A16_table3_fig15) |
 | Appendix: SW's stability test of the loadings, published and correctly dated | `tables/tabC2_andrews.tex` | ledger |
 | Appendix: Published, rebuilt and correctly dated results, full list | `tables/tabC3_full.tex` | ledger |
@@ -85,7 +85,20 @@ Every exhibit is written by `code/exhibits.py`; the ledger ids each one prints a
 | Appendix: Loadings on the COVID factor with April 2020 down-weighted and removed | `tables/tabD3_april.tex` | ledger |
 | Appendix: Eigenvalues of the correlation matrix of the 77 series that estimate the factors | `tables/tabE1_eigen.tex` | ledger |
 | Appendix: Shift scan of the two industrial production workbooks | `figures/figE1_scan.pdf` | `mechanism.json` (B4_scan) |
-| Appendix: Misdating the 19 series by other lengths | `tables/tabE2_placebo.tex` | ledger |
+| Package only: Misdating the 19 series by other lengths | `tables/tabE2_placebo.tex` | ledger |
+
+
+### Exhibits that only this package holds
+
+Since 2026-12-20 the online appendix reports in its text how Stock and Watson's Figures 6–14 change and leaves the redrawn figures to this package. Each figure shows the published dating, which reproduces the published lines, next to the correctly dated version:
+- `figures/figC2_fig6.pdf`: cross-sectional R² by month over the 128 monthly series, March 2020 to September 2024, with the conventional factors, with the conventional and COVID factors, and their difference, the marginal R² of the COVID factor (their p. 319).
+- `figures/figC3_fig7.pdf`: cross-section quantiles of the residuals of the 128 series on the conventional factors and on the conventional and COVID factors (p. 320); correctly dated with three factors.
+- `figures/figC4_fig8.pdf`: monthly growth in pre-COVID standard deviations, October 2019 to January 2022, for the eight series of their Figure 8 (p. 321), with the fit of the conventional and COVID factors and of the conventional factors alone; correctly dated with three factors.
+- `figures/figC5_fig9_10.pdf`: panel A, the COVID factor and the spread Δln(goods) − w·Δln(services), with the weight w implied by the loadings of each version, projected on the factor over March 2020 to September 2024 (their Figure 9, p. 323, plots a regression fit instead; Appendix F); panel B, the COVID shock of their Figure 10 (p. 325), without the deaths series.
+- `figures/figC6_fig11.pdf`: the COVID factor and the three conventional factors, January 2020 to December 2022, with their parts due to the COVID shock (p. 326).
+- `figures/figC7_fig12_13.pdf`: the parts due to the COVID shock of the six consumption series that the code of their Figure 12 draws (pp. 327–328; panels C–F differ from the printed labels, Appendix F) and of log employment and the unemployment rate (Figure 13, p. 329).
+- `figures/figC8_fig14.pdf`: responses of the employment and consumption factors to the two shocks of a VAR(2) in the first two conventional factors, in the three samples of their Figure 14 (p. 331), scaled by the 1985–2020:M2 shock standard deviations; no error bands.
+- `tables/tabE2_placebo.tex`: the first observation of the two industrial production workbooks set later than January 1919 by one to twenty years, which moves all 32 series, 19 of them in factor estimation (single computation). A one-year shift already makes the Bai–Ng criterion select two factors. With three factors the effect on consumption in December 2022 lies between 5.18% and 5.86% at every shift; with two it is 1.38% at one year and negative from five years on. At twenty years the table returns the cells of the published dating.
 
 In-text numbers: `output/number_map.csv` has one row per ledger entry, with where the comment uses it, its value and printed forms, the results file and the path inside it, and the script that writes that file. Published values (numbers read in Stock and Watson's paper) point to the PDF page instead.
 
@@ -111,7 +124,7 @@ One entry is not recomputed: `val.fig16_max_gap_verifier`, a gap measured by a s
 
 ## Reference run
 
-On 2026-12-20, a fresh copy of this package, with the inputs placed as above (Brookings' `ReplicationFiles.zip` unzipped, the Brookings PDF, both optional packages) and every output that `./run_all.sh` writes deleted first, gave the following. `./run_all.sh` ran in 1,114 s; `original/run_original.sh` was last run on 2026-12-19 (151 s), and its results file is unchanged. `code/verify.py` then reported 903 of the 904 ledger entries reproduced: 817 recomputed (708 within 1e-9, 101 exactly, and 8 readings of the published figures within 1e-5, of which 3 moved, by at most 1.1e-6; 24 of the 817 read from the run of the MATLAB code) and 86 published values found on their cited pages; the one entry not recomputed is `val.fig16_max_gap_verifier`. All 13 tables, 11 figures, 8 results files and 2 series files, and every other file listed in `output/CHECKSUMS.sha256` (38 files), were byte-identical to the reference. Verdict: PASS (`output/reproduction_report.json`). The tables and figures are those of the published comment and its online appendix; the tables differ only in their first line, which names this package's driver.
+On 2026-12-20, a fresh copy of this package, with the inputs placed as above (Brookings' `ReplicationFiles.zip` unzipped, the Brookings PDF, both optional packages) and every output that `./run_all.sh` writes deleted first, gave the following. `./run_all.sh` ran its steps in 1,094 s; `original/run_original.sh` was last run on 2026-12-19 (151 s), and its results file is unchanged. `code/verify.py` then reported 903 of the 904 ledger entries reproduced: 817 recomputed (708 within 1e-9, 101 exactly, and 8 readings of the published figures within 1e-5, of which 3 moved, by at most 1.1e-6; 24 of the 817 read from the run of the MATLAB code) and 86 published values found on their cited pages; the one entry not recomputed is `val.fig16_max_gap_verifier`. The 11 figures, 8 results files, 2 series files, nine of the 13 tables and every other file listed in `output/CHECKSUMS.sha256` (38 files) were byte-identical to the reference of the package's earlier version. The other four tables, which the online appendix of 2026-12-20 shortens (`tabB1_validation.tex`, `tabC3_full.tex`, `tabD1_grid.tex`, `tabD2_accounting.tex`), and `output/exhibits_ids.json` were checked against the appendix's tables and enter the reference from this run; with them, `code/verify.py` reports PASS (`output/reproduction_report.json`). The tables and figures are those of the comment and its online appendix, with the eight exhibits that only this package holds; the tables differ from the comment's only in their first line, which names this package's driver.
 
 ## License
 

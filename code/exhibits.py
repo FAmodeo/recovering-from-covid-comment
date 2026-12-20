@@ -106,6 +106,19 @@ def R(s):
     return s
 
 
+SHOW_CUTS = False  # the package prints the accepted version: rows cut in the draft are absent
+
+
+def D(s):
+    """Gray and struck: text cut since my last read of the draft; it goes once I accept the red."""
+    return rf"\deleted{{{s}}}"
+
+
+def CUT(s):
+    """A row or panel head cut since my last read: gray and struck in the draft (\\cutrow), absent once I accept the red."""
+    return rf"\cutrow{{{s}}}"
+
+
 def write_tab(name, lines):
     (TAB / name).write_text(HEAD + "\n".join(lines) + "\n")
 
@@ -186,7 +199,7 @@ def table_C3():
     L.append(row(r"Stability rejections at 5\%; 10\%",
                  n("and.published_rej5", 0) + "; " + n("and.published_rej10", 0),
                  n("and.rej5.as_read", 0) + "; " + n("and.rej10.as_read", 0),
-                 n("and.rej5.corrected_3F", 0) + "; " + n("and.rej10.corrected_3F", 0), "n.a.$^{b}$"))
+                 n("and.rej5.corrected_3F", 0) + "; " + n("and.rej10.corrected_3F", 0), "n.a.$^{" + R("a") + "}$" + (r"\deleted{$^{b}$}" if SHOW_CUTS else "")))
     L.append(panel_head(rf"C. Stimulus counterfactual (their Figure 16; pp.~{page('cfx.published_ur_cf_0p37')}--{page('cfx.published_pce_5p3')})", 5))
     cf = lambda base, nd: [n(f"{base}.as_read", nd), n(f"{base}.corrected_3F", nd), n(f"{base}.corrected_2F", nd)]
     L.append(row("Effect on consumption, December 2022", n("cfx.published_pce_5p3", 1), *cf("cfx.pce_gap_2022m12", 2)))
@@ -203,9 +216,12 @@ def table_C3():
                  n("sw.published_gertler_3p8", 1), n("sw.ratio_sd.as_read", 1, absval=True),
                  n("sw.ratio_sd.corrected_3F", 1, absval=True), n("sw.ratio_sd.corrected_2F", 1, absval=True)))
     L.append(panel_head(rf"E. Industrial production, growth in 2019:Q4; 2024:Q3 (their Table 3, p.~{page('t3.INDPRO.2019Q4.published')})", 5))
-    for k, lab in (("IPMANSICS", "Manufacturing"), ("IPCONGD", "Consumer goods"), ("IPMAT", "Materials"), ("INDPRO", R("Total industrial production"))):
+    for k, lab in (("IPMANSICS", "Manufacturing"), ("IPCONGD", "Consumer goods"), ("IPMAT", "Materials"), ("INDPRO", "Total industrial production")):
         two = lambda c: n(f"t3.{k}.2019Q4.{c}", 2) + "; " + n(f"t3.{k}.2024Q3.{c}", 2)
-        L.append(row(lab, two("published"), two("as_read"), mc(2, two("corrected"))))
+        if k == "IPMANSICS":                                          # Table I of the comment shows this row
+            L.append(row(lab, two("published"), two("as_read"), mc(2, two("corrected"))))
+        elif SHOW_CUTS:                                               # the other three repeat Table C.I
+            L.append(CUT(row(D(lab), D(two("published")), D(two("as_read")), mc(2, D(two("corrected"))))))
     L.append(row(rf"Slope, their Figure 15C (p.~{page('t15.fig15C_slope.as_read')})",
                  "$<$1", n("t15.fig15C_slope.as_read", 2), mc(2, n("t15.fig15C_slope.corrected", 2))))
     L += [r"\bottomrule", r"\end{tabular}"]
@@ -539,7 +555,7 @@ def table_B1():
     ex = "Table B.I"
     n3 = lambda i, nd, **k: N(i, nd, ex, MAIN, **k)
     n1 = lambda i, nd, **k: N(i, nd, ex, SC, **k)
-    C = r"@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{6.4cm}l@{}"
+    C = r"@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{7.0cm}l@{}"   # with the appendix's tabcolsep of 5 pt
     L = [rf"\begin{{tabular*}}{{\textwidth}}{{{C}}}", r"\toprule", row("Exhibit (page)", "Statistic", "Result"), r"\midrule",
          panel_head("A. Three checks", 3, first=True),
          row(R("Factor file of the package"), "Largest gap, three conventional factors and the COVID factor", n3("val.factors_vs_saved_file", 0, disp=1)),
@@ -552,6 +568,7 @@ def table_B1():
          row(rf"Table 2 (p.~{page('val.table2_two_step')})", "Entries matched: rounding to one decimal; rounding to two and then one decimal",
              n3("val.table2_single_rounding", 0) + "; " + n3("val.table2_two_step", 0) + " of 27"),
          row(R(rf"Table 3 (p.~{page('val.table3_ip_cells')})"), R("Industrial production cells matched at two decimals"), n3("val.table3_ip_cells", 0) + " of 16"),
+         row("", R("Same, all cells"), R(n3("val.table3_all_cells", 0) + " of 92")),
          row(rf"Stability test (p.~{page('and.published_rej5')})", r"Rejections at 5\% and 10\%: published; rebuild",
              n3("and.published_rej5", 0) + ", " + n3("and.published_rej10", 0) + "; " + n3("and.rej5.as_read", 0) + ", " + n3("and.rej10.as_read", 0)),
          row(R(rf"Figure 14 (p.~{page('val.fig14_sd_match')})"), R("Shock SDs matched at two decimals"), n3("val.fig14_sd_match", 0) + " of 6"),
@@ -560,9 +577,10 @@ def table_B1():
          row("", R("Same, their own routine"), n3("nf.trace_r2_k1.as_read", 3) + ", " + n3("nf.trace_r2_k3.as_read", 3)),
          row(R("Their data appendix"), R("Industrial production rows: printed start dates equal to the data set"),
              n3("fact.appendix1_ip_eq_asread", 0) + " of 32"),
-         panel_head("B. One or two computations", 3),
+         panel_head("B. " + (D("One or two computations") if SHOW_CUTS else "") + R("Single computation"), 3),
          row(R("Their data appendix"), "Rows equal to the data set", n1("val.appendix1", 0) + " of " + n1("fact.appendix1_rows", 0)),
-         row(R(rf"Table 3 (p.~{page('val.table3_all_cells')})"), R("All cells matched at two decimals"), n1("val.table3_all_cells", 0) + " of 92"),
+         *([CUT(row(D(rf"Table 3 (p.~{page('val.table3_all_cells')})"), D("All cells matched at two decimals"),
+                    D(n1("val.table3_all_cells", 0) + " of 92")))] if SHOW_CUTS else []),
          row(R("Figures 6--11, 13, 14"), r"Every line within 1\% of the axis range (pp.~319--331)", "pass"),
          row("Figure 12 (pp.~327--328)", "Same, once a vertical stretch of the published line art in three rows is undone", "pass")]
     L += [r"\bottomrule", r"\end{tabular*}"]
@@ -867,13 +885,13 @@ def table_D1():
     L.append(row("", mc(2, "Three factors"), mc(2, "Two factors")))
     L.append(row(r"Effect on consumption (\%)", mc(2, n("b2.pce_gap.drop19_3F", 2)), mc(2, n("b2.pce_gap.drop19_2F", 2))))
     L.append(row(R("Counterfactual decline of unemployment"), mc(2, n("b2.ur_decline_cf.drop19_3F", 2)), mc(2, n("b2.ur_decline_cf.drop19_2F", 2))))
-    L.append(panel_head("E. Single computation", 5))
-    L.append(row("", mc(2, PD), mc(2, "Correctly dated")))                    # sub-header above the four-factor row, which compares the datings
-    L.append(row("Effect on consumption, four factors", mc(2, n1("b2.pce_gap.4F.as_read", 2)), mc(2, n1("b2.pce_gap.4F.corrected", 2))))
-    L.append(row("Loading of total consumption, full convergence", n1("t2.fullconv.gam_pce.as_read", 1), DASH,
-                 n1("t2.fullconv.gam_pce.corrected_3F", 1), n1("t2.fullconv.gam_pce.corrected_2F", 1)))
-    L.append(row("Loading of goods consumption, full convergence", n1("t2.fullconv.gam_goods.as_read", 1), DASH,
-                 n1("t2.fullconv.gam_goods.corrected_3F", 1), n1("t2.fullconv.gam_goods.corrected_2F", 1)))
+    if SHOW_CUTS:                                                     # panel E, single computation and cited nowhere, goes
+        L.append(CUT(panel_head(D("E. Single computation"), 5)))
+        L.append(CUT(row("", mc(2, D(PD)), mc(2, D("Correctly dated")))))
+        L.append(CUT(row(D("Effect on consumption, four factors"), mc(2, D(n1("b2.pce_gap.4F.as_read", 2))), mc(2, D(n1("b2.pce_gap.4F.corrected", 2))))))
+        for key, lab in (("gam_pce", "total"), ("gam_goods", "goods")):
+            L.append(CUT(row(D(f"Loading of {lab} consumption, full convergence"), D(n1(f"t2.fullconv.{key}.as_read", 1)), D(DASH),
+                             D(n1(f"t2.fullconv.{key}.corrected_3F", 1)), D(n1(f"t2.fullconv.{key}.corrected_2F", 1)))))
     L += [r"\bottomrule", r"\end{tabular*}"]
     write_tab("tabD1_grid.tex", L)
 
@@ -891,7 +909,8 @@ def table_D2():
         L.append(row(f"Consumption-factor shock, {lab} 2021", *[n(f"b1.u2_{m}.{c}", 2) for c in V3]))
     for hz in ("12", "24"):
         L.append(row(R(f"Response of consumption over {hz} months"), *[n(f"b1.cumresp_F_{hz}m.{c}", 2) for c in V3]))
-    L.append(row("Largest root of the factor VAR", *[n(f"b1.largest_root.{c}", 3) for c in V3]))
+    if SHOW_CUTS:                                                     # the largest root is discussed nowhere
+        L.append(CUT(row(D("Largest root of the factor VAR"), *[D(n(f"b1.largest_root.{c}", 3)) for c in V3])))
     L.append(panel_head("B. Shares of the change from the effect under the published dating", 4))
     sh2 = "b1.shapley_inv_theirs_3F_asread_to_2F_corrected_invariant"
     for k, lab in (("u2_2021m1_m3", "Shocks of January--March 2021"), ("propagation_F", "Propagation through the conventional factors"),
